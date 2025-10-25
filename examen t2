@@ -1,0 +1,49 @@
+import random
+
+# Función para generar una palabra aleatoria de 4 letras
+def generar_palabra():
+    return ''.join(chr(random.randint(97, 122)) for _ in range(4))
+
+# Función para generar la matriz cuadrada 
+def generar_matriz(n):
+    return [[generar_palabra() for _ in range(n)] for _ in range(n)]
+
+# Función para verificar si una palabra tiene al menos una vocal
+def tiene_vocal(palabra):
+    return any(vocal in palabra for vocal in 'aeiou')
+
+#  Algoritmo divide y vencerás 
+def contar_vocales_matriz(matriz):
+    # Caso base: matriz de 1x1
+    if len(matriz) == 1 and len(matriz[0]) == 1:
+        return 1 if tiene_vocal(matriz[0][0]) else 0
+
+    # Si la matriz tiene una sola fila, dividir en columnas
+    if len(matriz) == 1:
+        mitad = len(matriz[0]) // 2
+        return (contar_vocales_matriz([matriz[0][:mitad]]) +
+                contar_vocales_matriz([matriz[0][mitad:]]))
+
+    # Si la matriz tiene más de una fila
+    mitad = len(matriz) // 2
+    superior = matriz[:mitad]
+    inferior = matriz[mitad:]
+
+    return (contar_vocales_matriz(superior) +
+            contar_vocales_matriz(inferior))
+
+# --- Programa principal ---
+def main():
+    n = int(input("Ingrese el tamaño de la matriz cuadrada: "))
+    matriz = generar_matriz(n)
+
+    print("\nMatriz generada:")
+    for fila in matriz:
+        print(' '.join(fila))
+
+    total_vocales = contar_vocales_matriz(matriz)
+    print(f"\nCantidad de palabras con al menos una vocal: {total_vocales}")
+
+# --- Ejecutar ---
+if __name__ == "__main__":
+    main()
